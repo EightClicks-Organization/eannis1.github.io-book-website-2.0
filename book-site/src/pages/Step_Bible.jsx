@@ -167,20 +167,8 @@ const steps = [
         content: (
             <>
                 <div className="step-text">
-                    <p>
-                        Our site has an embedded version of StepBible.
-                        This is so that you can read and learn side-by-side.
-                        
-                        Our embedded site automatically sets up the default settings but
-                        if you were to use the site normally, the settings may be different.
-
-                    </p>
-                    <p>
-                        If you were not using our site, you would have to make sure that the translation
-                        is set to ESV and then click the dialog box for the next step.
-                    </p>
                 </div>
-                <img src={images["step_bible_1.png"]} className="step-img" / >
+                <img src={images["step_bible_1.svg"]} className="step-img" / >
 
                 {/* <VideoEmbed videoId={"Y3Z9xHXo_7w"} title={"StepBible Introduction"} /> */}
             </>
@@ -192,7 +180,7 @@ const steps = [
             <>
                 <div className="step-text">
                 </div>
-                <img src={images["step_bible_3.png"]} className="step-img" / >
+                <img src={images["step_bible_2.svg"]} className="step-img" / >
             {/* <VideoEmbed videoId={"xk7ZtcMNJQo"} title={"Step Bible Greek Concordance"} /> */}
             </>
         )
@@ -200,7 +188,24 @@ const steps = [
     {
         title: "Greek Dictionary (abbreviated) - LSJ",
         content: (
-            <VideoEmbed videoId={"hacf3As6SBc"} title={"Step Bible Greek Dictionary"} />
+            <img src={images["step_bible_3.svg"]} className="step-img"/>
+        )
+    },
+    {
+        title: "Finding passages",
+        content: (
+        <>
+            <div className="step-text">
+                <p>
+                This page allows you to browse passages <br />
+                For practice, we want to go to John 11:11 <br />
+                You can either type in John 11:11 <br />
+                Or click John, then 11 for the entire chapter
+                </p>
+            </div>
+            <img src={images["step_bible_4.1.svg"]} className="step-img"/>
+            <img src={images["step_bible_4.2.svg"]} className="step-img"/>
+        </>
         )
     }
 ]

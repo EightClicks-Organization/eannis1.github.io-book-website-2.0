@@ -105,8 +105,8 @@
   cursor: not-allowed;
 }
 
-.step-text {
-
+.step-text * {
+  font-size: 1.5rem;
 }
 
 .step-img {
