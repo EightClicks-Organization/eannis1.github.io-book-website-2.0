@@ -106,11 +106,20 @@
 }
 
 .step-text * {
-  font-size: 1.5rem;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.1;
 }
 
 .step-img {
   max-width: 100%;
   width: 100%;
-
 }
+
+.step-body h2 {
+  font-family: 'Avenir', 'Arial', sans-serif;
+  color: #854520;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
