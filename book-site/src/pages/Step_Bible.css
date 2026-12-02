@@ -95,6 +95,11 @@
   transition: background-color 0.15s, color 0.15s;
 }
 
+.step-nav step-count {
+  font-size: 1rem;
+  font-family: inherit;
+}
+
 .step-nav button:hover:not(:disabled) {
   background-color: #afc8e0;
   color: #2a4158;

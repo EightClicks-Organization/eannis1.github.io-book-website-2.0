@@ -114,9 +114,6 @@ export function SplitView({ steps, src, title, direction = 'row' }) {
             className={`split split-${direction}${dragging ? ' dragging' : ''}`}
         >
             <section className="split-instructions" style={instructionStyle}>
-                <p className="step-count">
-                    Step {index + 1} of {steps.length}
-                </p>
 
                 <div className="step-body">
                     <h2>{step.title}</h2>
@@ -127,6 +124,9 @@ export function SplitView({ steps, src, title, direction = 'row' }) {
                     <button onClick={() => setIndex(index - 1)} disabled={isFirst}>
                         Back
                     </button>
+                    <p className="step-count">
+                        Step {index + 1} of {steps.length}
+                    </p>
                     <button onClick={() => setIndex(index + 1)} disabled={isLast}>
                         Next
                     </button>
