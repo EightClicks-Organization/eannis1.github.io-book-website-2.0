@@ -224,6 +224,22 @@ const steps = [
         </>
         )
     },
+    {
+        title: "Step 6",
+        content: (
+        <>
+            <div className="step-text">
+                {/* <p> */}
+                {/*     If you hover over a word with your cursor it will highlight  */}
+                {/*     all words that share the same underlying Greek word.  */}
+                {/*     It also displays some basic information about the word at the top of the screen.  */}
+                {/*     For now, skip this information, and go to the following step. */}
+                {/* </p> */}
+            </div>
+            <img src={images["step_bible_6.svg"]} className="step-img"/>
+        </>
+        )
+    },
 ]
 //
 
