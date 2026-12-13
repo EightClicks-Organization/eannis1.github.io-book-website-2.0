@@ -104,16 +104,16 @@ export function SplitView({ steps, src, title, direction = 'row' }) {
         if (e.key === inc) { e.preventDefault(); setSize(clampSize(current + step)); }
     }
 
-    // const instructionStyle = size === null
-    //     ? undefined
-    //     : { flex: 'none', [isRow ? 'width' : 'height']: `${size}px` };
+    const instructionStyle = size === null
+        ? undefined
+        : { flex: 'none', [isRow ? 'width' : 'height']: `${size}px` };
 
     return (
         <div 
             ref={splitRef}
             className={`split split-${direction}${dragging ? ' dragging' : ''}`}
         >
-            <section className="split-instructions">
+            <section className="split-instructions" style={instructionStyle}>
                 <div className="step-body">
                     <h2>{step.title}</h2>
                     {step.content}
@@ -165,6 +165,11 @@ const steps = [
         content: (
             <>
                 <div className="step-text">
+                <p>
+                    This is a guided tour of StepBible's concordance.
+                    Below are instructions in red boxes and on the right,
+                    we have loaded StepBible for you to follow along.
+                </p>
                 </div>
                 <img src={images["step_bible_1.svg"]} className="step-img" / >
 
