@@ -104,22 +104,20 @@ export function SplitView({ steps, src, title, direction = 'row' }) {
         if (e.key === inc) { e.preventDefault(); setSize(clampSize(current + step)); }
     }
 
-    const instructionStyle = size === null
-        ? undefined
-        : { flex: 'none', [isRow ? 'width' : 'height']: `${size}px` };
+    // const instructionStyle = size === null
+    //     ? undefined
+    //     : { flex: 'none', [isRow ? 'width' : 'height']: `${size}px` };
 
     return (
         <div 
             ref={splitRef}
             className={`split split-${direction}${dragging ? ' dragging' : ''}`}
         >
-            <section className="split-instructions" style={instructionStyle}>
-
+            <section className="split-instructions">
                 <div className="step-body">
                     <h2>{step.title}</h2>
                     {step.content}
                 </div>
-
                 <div className={"step-nav"}>
                     <button onClick={() => setIndex(index - 1)} disabled={isFirst}>
                         Back
@@ -163,7 +161,7 @@ export function SplitView({ steps, src, title, direction = 'row' }) {
 
 const steps = [
     {
-        title: "Introduction to Step Bible",
+        title: "Welcome!",
         content: (
             <>
                 <div className="step-text">
@@ -229,12 +227,47 @@ const steps = [
         content: (
         <>
             <div className="step-text">
-                {/* <p> */}
-                {/*     If you hover over a word with your cursor it will highlight  */}
-                {/*     all words that share the same underlying Greek word.  */}
-                {/*     It also displays some basic information about the word at the top of the screen.  */}
-                {/*     For now, skip this information, and go to the following step. */}
-                {/* </p> */}
+                <p>
+                    If you hover over a word with your cursor it will highlight 
+                    all words that share the same underlying Greek word. 
+                    It also displays some basic information about the word at the top of the screen. 
+                    For now, skip this information, and go to the following step.
+                </p>
+                <h4>
+                    TEST REALLY BIG AND A LOT OF TEXT
+                    Lorem ipsum
+                    Lorem ipsum
+                    Lorem ipsum
+                    Lorem ipsum
+                    Lorem ipsum
+                    Lorem ipsum
+                    Lorem ipsum
+                    Lorem ipsum
+                </h4>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+
             </div>
             <img src={images["step_bible_6.svg"]} className="step-img"/>
         </>
