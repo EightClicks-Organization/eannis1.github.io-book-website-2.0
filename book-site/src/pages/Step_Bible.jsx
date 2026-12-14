@@ -167,8 +167,8 @@ const steps = [
                 <div className="step-text">
                 <p>
                     This is a guided tour of StepBible's concordance.
-                    Below are instructions in red boxes and on the right,
-                    we have loaded StepBible for you to follow along.
+                    Below are instructions in red boxes.
+                    On the right, we have loaded StepBible for you to follow along.
                 </p>
                 </div>
                 <img src={images["step_bible_1.svg"]} className="step-img" / >

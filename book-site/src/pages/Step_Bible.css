@@ -134,7 +134,7 @@
   min-height: 0;
   scrollbar-gutter: stable;
   overflow-y: auto;
-  padding-right: 16px;
+  padding-inline: 16px 16px;
 }
 
 .step-body h2 {
