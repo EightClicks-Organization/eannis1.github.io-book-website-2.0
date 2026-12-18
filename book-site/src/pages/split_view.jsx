@@ -56,7 +56,6 @@ export function SplitView({ steps, src, title, direction = 'row' }) {
                 width: scale === 1 ? '100%' : `${DESIGN_WIDTH}px`,
                 height: `${height / scale}px`,
                 transform: `scale(${scale})`,
-
             })
         }
 

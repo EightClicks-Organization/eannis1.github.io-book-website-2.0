@@ -1,5 +1,7 @@
 import "./Step_Bible.css"
 import { SplitView } from "./split_view";
+import AnnotatedImage from "./annotated_image";
+import TextBox from "./text_box"
 
 const modules = import.meta.glob('../assets/step_bible/*.{png,jpg,jpeg,svg}',{
     eager: true,
@@ -27,20 +29,57 @@ const steps = [
                     the ×  in the top right corner).
                 </p>
                 </div>
-                <img src={images["step_bible_1.svg"]} className="step-img" / >
-
-                {/* <VideoEmbed videoId={"Y3Z9xHXo_7w"} title={"StepBible Introduction"} /> */}
+                <AnnotatedImage 
+                    img={<img src={images["step_bible_1.png"]} className="step-img" / >}
+                    annotations={[
+                        { type: "box", x: 21, y: 83, w: 83, h: 34 },
+                        { type: "arrow", x1: 311, y1: 81, x2: 105, y2: 99 },
+                    ]}
+                    debug={true}
+                >
+                    <TextBox x={310} y={78} w={493} h={306}>
+                        <p className="instruction-text">
+                            Check that the translation box is set to "ESV". 
+                            Not all translations let you find the underlying Greek. 
+                            If the box shows "ESV", good – click next below. 
+                            If not, click this box and change it to "ESV". 
+                            Now click "next" below
+                        </p>
+                    </TextBox>
+                </AnnotatedImage>
             </>
         )
     },
     {
-        title: "Greek Concordance - LSJ",
+        title: "Welcome!",
         content: (
             <>
                 <div className="step-text">
+                <p>
+                    This is a guided tour of StepBible&#39;s concordance.
+                    Below are instructions in red boxes. On the right, we
+                    have loaded StepBible for you to follow along. To run
+                    it later yourself, just enter www.stepbible.org in your
+                    web browser (to skip the welcome screen, click on
+                    the ×  in the top right corner).
+                </p>
                 </div>
-                <img src={images["step_bible_2.svg"]} className="step-img" / >
-            {/* <VideoEmbed videoId={"xk7ZtcMNJQo"} title={"Step Bible Greek Concordance"} /> */}
+                <AnnotatedImage 
+                    img={<img src={images["step_bible_1.png"]} className="step-img" / >}
+                    annotations={[
+                        { type: "box", x: 120, y: 80, w: 144, h: 38 },
+                        { type: "arrow", x1: 349, y1: 110, x2: 264, y2: 101 },
+                    ]}
+                    debug={true}
+                >
+                    <TextBox x={350} y={78} w={493} h={200}>
+                        <p className="instruction-text">
+                            Next, click on this Bible reference box
+                            to enter the passage you are interested in.
+                            Then, click next button below
+                        </p>
+                    </TextBox>
+                </AnnotatedImage>
             </>
         )
     },

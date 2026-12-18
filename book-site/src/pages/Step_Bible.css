@@ -122,6 +122,7 @@
   cursor: not-allowed;
 }
 
+
 .step-text * {
   font-size: 1rem;
   text-align: center;
@@ -153,4 +154,13 @@
   font-family: inherit;
   text-align: left;
   text-indent: 2em;
+}
+
+.instruction-text {
+  font-size: inherit;
+  padding: 0;
+  margin: 6px 6px;
+  text-align: left;
+  text-indent: 0;
+  color: white;
 }
