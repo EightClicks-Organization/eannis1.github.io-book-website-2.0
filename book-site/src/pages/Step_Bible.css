@@ -1,8 +1,12 @@
 .split {
   display: flex;
   height: calc(100dvh - var(--nav-height));
-  gap: 0.5em;
 }
+
+.divider + .split-preview {
+  margin-left: 0.5em;
+}
+
 
 .split-row { flex-direction: row; }       /* left / right */
 .split-column { flex-direction: column; } /* top / bottom */
@@ -121,6 +125,7 @@
 .step-text * {
   font-size: 1rem;
   text-align: center;
+  padding: 0;
   line-height: 1.1;
 }
 
@@ -134,7 +139,7 @@
   min-height: 0;
   scrollbar-gutter: stable;
   overflow-y: auto;
-  padding-inline: 16px 16px;
+  padding-inline: 12px 12px;
 }
 
 .step-body h2 {
@@ -144,3 +149,8 @@
   text-align: center;
 }
 
+.step-body * {
+  font-family: inherit;
+  text-align: left;
+  text-indent: 2em;
+}
