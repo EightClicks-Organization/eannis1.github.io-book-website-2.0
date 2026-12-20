@@ -1,6 +1,6 @@
-import { useState, cloneElement  } from "react"
+import { useState, cloneElement } from "react";
 
-export default function AnnoatedImage({ img, annotations = [], debug = false, children}) {
+export function AnnotatedImage({ img, annotations = [], debug = false, fit = false, children}) {
     const [size, setSize] = useState(null);
     const [clicks, setClicks] = useState([]);
 
@@ -39,7 +39,12 @@ export default function AnnoatedImage({ img, annotations = [], debug = false, ch
 
     return (
         <div 
-            style={{ position: "relative", width: "100%"}}
+            style={{ 
+                position: "relative",
+                width: fit && size 
+                    ? `min(100cqw, calc(100cqh * ${size.w / size.h}))`
+                    : "100%",
+            }}
             onClick={handleClick}
         >
             {styledImage}
@@ -58,17 +63,17 @@ export default function AnnoatedImage({ img, annotations = [], debug = false, ch
                 >
                     <defs>
                         <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                            <polygon points="0 0, 10 3.5, 0 7" fill="red" />
+                            <polygon points="0 0, 10 3.5, 0 7" fill="rgb(187,79,68)" />
                         </marker>
                     </defs>
                     {annotations.map((a, i) => {
                         if (a.type === "box") {
                             return <rect key={i} x={a.x} y={a.y} width={a.w} height={a.h}
-                            fill="none" stroke={a.stroke ?? "red"} strokeWidth={a.strokeWidth ?? 3}/>;
+                            fill="none" stroke={a.stroke ?? "rgb(187,79,68)"} strokeWidth={a.strokeWidth ?? 3}/>;
                         }
                         if (a.type === "arrow") {
                             return <line key={i} x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2}
-                            stroke={a.stroke ?? "red"} strokeWidth={a.strokeWidth ?? 3} markerEnd="url(#arrowhead)"/>;
+                            stroke={a.stroke ?? "rgb(187,79,68)"} strokeWidth={a.strokeWidth ?? 3} markerEnd="url(#arrowhead)"/>;
                         }
                     })}
                     {children}

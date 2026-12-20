@@ -1,6 +1,6 @@
 import "./Step_Bible.css"
 import { SplitView } from "./split_view";
-import AnnotatedImage from "./annotated_image";
+import { AnnotatedImage } from "./annotated_image";
 import TextBox from "./text_box"
 
 const modules = import.meta.glob('../assets/step_bible/*.{png,jpg,jpeg,svg}',{
@@ -120,8 +120,10 @@ const steps = [
             <div className="step-text">
                 <p>
                     You should now see the text of John 11:11 in English. 
-                    To study "fallen asleep", click on the word. 
-                    Note: Hovering over a word highlights all other English words with the same underlying Greek word and also displays a blue banner with information about the Greek word (you can ignore this for now). 
+                    To study "fallen asleep", click on the word. <br />
+                </p>
+                <p>
+                    <strong>Note:</strong> Hovering over a word highlights all other English words with the same underlying Greek word and also displays a blue banner with information about the Greek word (you can ignore this for now). 
                 </p>
             </div>
             <AnnotatedImage
@@ -145,28 +147,33 @@ const steps = [
         title: "Word Information",
         content: (
         <>
-            <div className="step-text">
-                <p>
-                    On the right a new panel shows information about the Greek word for “fallen asleep”. 
-                    It uses the base form of the word (“to fall sleep”), which is also referred to as the ‘lemma’ or ‘headword’. 
-                    Greek has lots of conjugations and declensions and the actual Greek word in this text is κεκοίμηται which means “has fallen asleep”. 
-                    Below it is the transliteration (koimaō) which lets you “read” Greek without knowing the Greek alphabet. 
-                </p>
-            </div>
-            <AnnotatedImage
-                img={<img src={images["step_bible_5.png"]} className="step-img"/>}
-                annotations={[
-                    { type: "box", x: 215, y: 270, w: 94, h: 56 },
-                    { type: "arrow", x1: 111, y1: 451, x2: 215, y2: 296 },
-                ]}
-                debug={true}
-            >
-            <TextBox x={3} y={450} w={405} h={220}>
-                    <p className="instruction-text">
-                        Greek spelling of word, κοιμάω, and its transliteration, koimaō (English spelling of pronunciation)
+            <div className="step-side-by-side">
+                <div className="side-text">
+                    <p>
+                        On the right a new panel shows information about the Greek word for “fallen asleep”. 
+                        It uses the base form of the word (“to fall sleep”), which is also referred to as the ‘lemma’ or ‘headword’. 
+                        Greek has lots of conjugations and declensions and the actual Greek word in this text is κεκοίμηται which means “has fallen asleep”. 
+                        Below it is the transliteration (koimaō) which lets you “read” Greek without knowing the Greek alphabet. 
                     </p>
-            </TextBox>
-            </AnnotatedImage>
+                </div>
+                <div className="side-image-cell">
+                    <AnnotatedImage
+                        fit
+                        img={<img src={images["step_bible_5.png"]} className="step-img"/>}
+                        annotations={[
+                            { type: "box", x: 215, y: 270, w: 94, h: 56 },
+                            { type: "arrow", x1: 111, y1: 451, x2: 215, y2: 296 },
+                        ]}
+                        debug={true}
+                    >
+                    <TextBox x={3} y={450} w={405} h={220}>
+                            <p className="instruction-text">
+                                Greek spelling of word, κοιμάω, and its transliteration, koimaō (English spelling of pronunciation)
+                            </p>
+                    </TextBox>
+                    </AnnotatedImage>
+                </div>
+            </div>
         </>
         )
     },
@@ -174,28 +181,33 @@ const steps = [
         title: "Strong's number",
         content: (
         <>
-            <div className="step-text">
-                <p>
-                    Every word in the Greek and Hebrew concordances is assigned a number. 
-                    Numbers starting with a “G” are Greek and those starting with an “H” are Hebrew. 
-                    The numbers come from Strong’s Exhaustive Concordance and are called ‘Strong’s numbers.’ 
-                    koimaō’s Strong’s number is G2837. They are very convenient for keeping track of words. 
-                </p>
+            <div className="step-side-by-side">
+                <div className="side-text">
+                    <p>
+                        Every word in the Greek and Hebrew concordances is assigned a number. 
+                        Numbers starting with a “G” are Greek and those starting with an “H” are Hebrew. 
+                        The numbers come from Strong’s Exhaustive Concordance and are called ‘Strong’s numbers.’ 
+                        koimaō’s Strong’s number is G2837. They are very convenient for keeping track of words. 
+                    </p>
+                </div>
+                <div className="side-image-cell">
+                    <AnnotatedImage
+                        fit
+                        img={<img src={images["step_bible_5.png"]} className="step-img"/>}
+                        annotations={[
+                            { type: "box", x: 217, y: 331, w: 140, h: 147 },
+                            { type: "arrow", x1: 60, y1: 533, x2: 217, y2: 414 },
+                        ]}
+                        debug={true}
+                    >
+                        <TextBox x={5} y={531} w={372} h={168}>
+                                <p className="instruction-text">
+                                    Strong’s number (2837) and grammar (ignore for now)
+                                </p>
+                        </TextBox>
+                    </AnnotatedImage>
+                </div>
             </div>
-            <AnnotatedImage
-                img={<img src={images["step_bible_5.png"]} className="step-img"/>}
-                annotations={[
-                    { type: "box", x: 217, y: 331, w: 140, h: 147 },
-                    { type: "arrow", x1: 60, y1: 533, x2: 217, y2: 414 },
-                ]}
-                debug={true}
-            >
-                <TextBox x={5} y={531} w={372} h={168}>
-                        <p className="instruction-text">
-                            Strong’s number (2837) and grammar (ignore for now)
-                        </p>
-                </TextBox>
-            </AnnotatedImage>
         </>
         )
     },
@@ -203,33 +215,38 @@ const steps = [
         title: "Meaning of the Word",
         content: (
         <>
-            <div className="step-text">
-               <p>
-                    Step Bible also provides a short summary of the word’s definitions and where it is used in the Bible. While not a thorough catalog, this summary gives you an initial sense of how the word is used. 
-                    Next, click on the text indicating how many times the word occurs in the Bible, the blue “18 x”. This brings up the concordance.
-                </p>
+            <div className="step-side-by-side">
+                <div className="side-text">
+                   <p>
+                        Step Bible also provides a short summary of the word’s definitions and where it is used in the Bible. While not a thorough catalog, this summary gives you an initial sense of how the word is used. 
+                        Next, click on the text indicating how many times the word occurs in the Bible, the blue “18 x”. This brings up the concordance.
+                    </p>
+                </div>
+                <div className="side-image-cell">
+                    <AnnotatedImage
+                        fit
+                        img={<img src={images["step_bible_5.png"]} className="step-img"/>}
+                        annotations={[
+                            { type: "box", x: 216, y: 578, w: 145, h: 135 },
+                            { type: "box", x: 276, y: 543, w: 73, h: 23 },
+                            { type: "arrow", x1: 203, y1: 414, x2: 277, y2: 543 },
+                            { type: "arrow", x1: 122, y1: 616, x2: 215, y2: 685 },
+                        ]}
+                        debug={true}
+                    >
+                        <TextBox x={53} y={326} w={230} h={88}>
+                                <p className="instruction-text">
+                                    Click "18x" for concordance 
+                                </p>
+                        </TextBox>
+                        <TextBox x={10} y={532} w={150} h={92}>
+                                <p className="instruction-text">
+                                    Meaning of word
+                                </p>
+                        </TextBox>
+                    </AnnotatedImage>
+                </div>
             </div>
-            <AnnotatedImage
-                img={<img src={images["step_bible_5.png"]} className="step-img"/>}
-                annotations={[
-                    { type: "box", x: 216, y: 578, w: 145, h: 135 },
-                    { type: "box", x: 276, y: 543, w: 73, h: 23 },
-                    { type: "arrow", x1: 203, y1: 414, x2: 277, y2: 543 },
-                    { type: "arrow", x1: 122, y1: 616, x2: 215, y2: 685 },
-                ]}
-                debug={true}
-            >
-                <TextBox x={53} y={326} w={230} h={88}>
-                        <p className="instruction-text">
-                            Click "18x" for concordance 
-                        </p>
-                </TextBox>
-                <TextBox x={10} y={532} w={150} h={92}>
-                        <p className="instruction-text">
-                            Meaning of word
-                        </p>
-                </TextBox>
-            </AnnotatedImage>
         </>
         )
     },
@@ -283,8 +300,8 @@ const steps = [
             <AnnotatedImage
                 img={<img src={images["step_bible_9.png"]} className="step-img"/>}
                 annotations={[
-                    { type: "box", x: 16, y: 17, w: 170, h: 30 },
-                    { type: "arrow", x1: 265, y1: 34, x2: 186, y2: 33 },
+                    { type: "box", x: 17, y: 71, w: 99, h: 27 },
+                    { type: "arrow", x1: 265, y1: 34, x2: 116, y2: 85 },
                 ]}
                 debug={true}
             >
