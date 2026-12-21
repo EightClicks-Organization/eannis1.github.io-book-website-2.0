@@ -167,8 +167,8 @@
 
 .step-side-by-side {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  grid-template-rows: minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 5px;
   height: 100%;
 }
@@ -183,8 +183,28 @@
 .side-image-cell {
   min-width: 0;
   min-height: 0;
-  container-type: size;   /* lets children use cqw/cqh (the cell's width/height) */
+  container-type: size;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  overflow: hidden;
+}
+
+.annotated-image {
+  width: 100%;
+}
+
+.side-image-cell .annotated-image {
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+}
+
+.step-body:has(.step-side-by-side) {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-body:has(.step-side-by-side) .step-side-by-side {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;     /* overrides the height: 100% */
 }

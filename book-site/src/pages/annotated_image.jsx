@@ -1,6 +1,6 @@
 import { useState, cloneElement } from "react";
 
-export function AnnotatedImage({ img, annotations = [], debug = false, fit = false, children}) {
+export function AnnotatedImage({ img, annotations = [], debug = false, children}) {
     const [size, setSize] = useState(null);
     const [clicks, setClicks] = useState([]);
 
@@ -39,11 +39,10 @@ export function AnnotatedImage({ img, annotations = [], debug = false, fit = fal
 
     return (
         <div 
+            className="annotated-image"
             style={{ 
                 position: "relative",
-                width: fit && size 
-                    ? `min(100cqw, calc(100cqh * ${size.w / size.h}))`
-                    : "100%",
+                "--ratio": size ? size.w / size.h : 1,
             }}
             onClick={handleClick}
         >

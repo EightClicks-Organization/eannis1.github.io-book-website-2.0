@@ -158,7 +158,6 @@ const steps = [
                 </div>
                 <div className="side-image-cell">
                     <AnnotatedImage
-                        fit
                         img={<img src={images["step_bible_5.png"]} className="step-img"/>}
                         annotations={[
                             { type: "box", x: 215, y: 270, w: 94, h: 56 },
@@ -192,7 +191,6 @@ const steps = [
                 </div>
                 <div className="side-image-cell">
                     <AnnotatedImage
-                        fit
                         img={<img src={images["step_bible_5.png"]} className="step-img"/>}
                         annotations={[
                             { type: "box", x: 217, y: 331, w: 140, h: 147 },
@@ -224,7 +222,6 @@ const steps = [
                 </div>
                 <div className="side-image-cell">
                     <AnnotatedImage
-                        fit
                         img={<img src={images["step_bible_5.png"]} className="step-img"/>}
                         annotations={[
                             { type: "box", x: 216, y: 578, w: 145, h: 135 },
